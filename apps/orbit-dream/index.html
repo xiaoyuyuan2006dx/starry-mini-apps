@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>星轨织梦</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><div id="score">0</div><div id="best">最佳 0</div><div id="status"></div></div>
+<div id="start" class="ov"><div class="box"><h1 id="ttl">星轨织梦</h1><p class="sub">在星海中织出一条光之轨迹</p>
+<ul><li>光点绕星旋转</li><li>轻触屏幕，沿切线飞出</li><li>捕获下一颗星，别坠入虚空</li></ul>
+<p class="hint">切线滑入触发完美共鸣 · 收集 3 颗星尘获得星盾</p><p class="go">轻触任意位置开始</p></div></div>
+<div id="over" class="ov" hidden><div class="box"><h2>光轨熄灭</h2><div class="big" id="fs">0</div><canvas id="mini" width="220" height="76"></canvas><div class="rk" id="rk"></div><p id="stats"></p><p id="nw"></p><p id="fm"></p>
+<button id="again" type="button">再飞一次</button><button id="copy" type="button">复制战绩</button></div></div>
+<div id="col" class="ov" hidden><div class="box wide"><h2>收藏馆</h2><div class="tabs"><button id="t_sk" type="button">皮肤</button><button id="t_st" type="button">星辰</button><button id="t_ac" type="button">成就</button></div><div id="p_sk" class="pane"></div><div id="p_st" class="pane" hidden></div><div id="p_ac" class="pane" hidden></div><button id="cclose" type="button" class="cl">返回</button></div></div>
+<div id="toast"></div><div id="zone"></div>
+<div id="bar"><button id="mute" type="button" aria-label="声音开关">🔊 声音</button><button id="colbtn" type="button">✦ 收藏</button></div>
+<script src="./app.js"></script>
+</body>
+</html>

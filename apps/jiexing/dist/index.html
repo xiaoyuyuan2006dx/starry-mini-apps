@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#09131c">
+  <title>借星 · Apsis Relay</title>
+  <link rel="icon" href="./art/mark.png">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="preload" as="image" href="./art/body-1.webp">
+  <script defer src="./sound.js"></script>
+  <script defer src="./course.js"></script>
+  <script defer src="./galley.js"></script>
+  <script defer src="./duets.js"></script>
+  <script defer src="./trail-art.js"></script>
+  <script defer src="./exhaust.js"></script>
+  <script defer src="./hulls.js"></script>
+  <script defer src="./rigs.js"></script>
+  <script defer src="./hangar.js"></script>
+  <script defer src="./scenery.js"></script>
+  <script defer src="./chart.js"></script>
+  <script defer src="./flight.js"></script>
+</head>
+<body>
+  <canvas id="plate" aria-hidden="true"></canvas>
+  <canvas id="space" aria-label="点按星图即可弹射。按住可瞄准，接近橙色窗口时减速，松手发射。"></canvas>
+  <main class="shell" id="cockpit">
+    <header class="mast">
+      <div class="identity">
+        <img width="44" height="44" src="./art/mark.png" alt="">
+        <h1>借星</h1>
+        <span class="wordmark" lang="en">APSIS<br>RELAY</span>
+      </div>
+      <div class="scores">
+        <div class="score"><span>本次得分</span><strong id="score">00000</strong></div>
+        <div class="score best"><span>最高纪录</span><strong id="best">00000</strong></div>
+      </div>
+    </header>
+
+    <section class="chart" id="chart" aria-label="当前航段">
+      <div class="sector">
+        <div class="legline"><i></i><span>航段</span><b id="leg">01</b><span class="total" id="leg-total">/ ∞</span></div>
+        <h2 id="sector-name">青岬近轨</h2>
+        <p class="sector-en" id="sector-en" lang="en">PELAGOS LOW ORBIT</p>
+        <div class="sector-foot"><div class="route" id="route" aria-label="星区航段进度"></div><span id="trait"></span></div>
+      </div>
+      <div class="reserves">
+        <span>回收余量</span>
+        <div class="cells" id="cells" aria-label="剩余三格回收能量"><i></i><i></i><i></i></div>
+      </div>
+      <div id="notice" class="notice" aria-hidden="true" hidden>
+        <img id="notice-stamp" alt="" width="38" height="38" hidden>
+        <span id="notice-kicker"></span><strong id="notice-title"></strong><b id="notice-points"></b><small id="notice-detail"></small>
+      </div>
+    </section>
+
+    <nav class="deckline" aria-label="航线、执照与收藏">
+      <button type="button" class="deck-item mode-item" id="mode-button" aria-haspopup="dialog" title="选择航线">
+        <i class="deck-orbit" aria-hidden="true"></i><span id="mode-label">无尽航线</span><i class="chevron" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="deck-item rank-item" id="rank-button" aria-haspopup="dialog" title="驾驶执照与晋级目标">
+        <i class="deck-wings" aria-hidden="true"></i><span class="rank-block"><span id="rank-label">见习驾驶员</span><i class="rank-track"><b id="rank-fill"></b></i></span>
+      </button>
+      <button type="button" class="deck-item album-item" id="album-button" aria-haspopup="dialog" aria-keyshortcuts="C" title="查看收藏与换装（C）">
+        <i class="deck-mail" aria-hidden="true"></i><strong>收藏</strong><b id="album-count">0/8</b>
+      </button>
+    </nav>
+
+    <footer class="console">
+      <div class="readout">
+        <div class="signal" id="signal" data-tone="cool"><span class="lamp"></span><strong id="status">轨道巡航</strong></div>
+        <p id="instruction">按住瞄准，等小船进入轨道上的橙弧再松手。</p>
+      </div>
+      <div class="action-bank">
+        <div class="fire-group">
+          <button type="button" id="fire" class="fire" aria-keyshortcuts="Space" aria-label="弹射，按住瞄准，等小船进入弧段再松手">
+            <canvas class="icon" data-icon="launch" width="52" height="52" aria-hidden="true"></canvas>
+            <span id="fire-label">按住瞄准</span><kbd>空格</kbd>
+          </button>
+          <span class="hold-tip">按住瞄准<span> · </span>松手发射</span>
+        </div>
+        <div class="tools">
+          <button type="button" id="sound" class="tool" aria-label="静音" aria-pressed="false" title="静音">
+            <canvas class="icon" data-icon="sound" width="48" height="48" aria-hidden="true"></canvas>
+          </button>
+          <button type="button" id="pause" class="tool" aria-label="暂停航行" title="暂停航行">
+            <canvas class="icon" data-icon="pause" width="48" height="48" aria-hidden="true"></canvas>
+          </button>
+          <button type="button" id="help" class="tool" aria-label="飞行手册" title="飞行手册">
+            <canvas class="icon" data-icon="help" width="48" height="48" aria-hidden="true"></canvas>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div class="shroud" id="shroud" hidden>
+    <section class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" tabindex="-1">
+      <div class="dialog-cap"><span class="cap-line"></span><span id="dialog-kicker" lang="en"></span></div>
+      <h2 id="dialog-title"></h2>
+      <div id="dialog-content"></div>
+      <div class="dialog-actions" id="dialog-actions"></div>
+    </section>
+  </div>
+  <div id="announce" class="sr" aria-live="polite" aria-atomic="true"></div>
+  <noscript>启用 JavaScript 后即可进入星图。</noscript>
+</body>
+</html>

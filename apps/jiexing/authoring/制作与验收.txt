@@ -1,0 +1,231 @@
+借星 1.8.0　制作、素材与验收留档
+2026-12-07
+
+首航与来信
+首次飞行和首次偏航后，提示玩家按住瞄准，观察小船进入轨道上的橙弧。按住按钮时，窗口外显示“保持按住”，窗口内显示“现在松手”。键盘操作中把焦点移到其他控件会取消本次按压。收到新信或补签时，来信提示明确显示寄件人，收藏入口优先显示未读来信。新来信在收藏首屏排在已读和待收邮卡之前，点开后取消提醒。原版存档里的邮卡保留已收和签名状态。存储被禁用或配额耗尽时，仍可计分、换装和收信，收藏页提示当前保存状态。写入能力恢复后，下一次保存会带上此前未写入的装备和静音选择。
+
+运行验收
+最终包在本地静态服务解压子路径下，用 Google Chrome 158.0.8127.108 分别按 1280×800 桌面鼠标/键盘和 390×844 手机触摸模拟试玩。两端均用实际输入从首次偏航恢复至环心连击，在第三段收信并从收藏首格打开。桌面采样 647 帧，手机采样 732 帧，中位帧间隔均为 16.7 毫秒，绘制耗时 P95 分别为 0.9 与 0.6 毫秒。两组主试玩的控制台警告、错误、加载失败和外部请求均为零。
+另测 320×480、760×960 和 820×1180，包含模拟刘海与底部安全区。实飞、敲锅三下、豆奶登船与奶豆尾焰、字体与触控布局、浏览器真实后台音频挂起、普通卡与补签、刷新及双页签已读同步均经复核。缺少 Path2D 时用等价 Canvas 指令重绘飞船与尾焰，34 格原生与后备画面逐像素相同。实际触发隔离 Chrome 的图形上下文丢失与恢复后，四个页面的 46 个画布重新绘成原样。转场几何回归通过 12,672 条航迹。此次手机检查采用触控模拟，未取得小米浏览器真机与平台正式审核结果。
+
+发行及发布页材料
+借星-1.8.0.zip 为 1,743,482 字节，解压后 1,919,109 字节、42 个文件。根入口 index.html，包内相对路径、文件类型、重名、解压限额和 CRC 检查通过。包内 00 奶蛙、06 奶豆、08 豆奶分别与已获参赛授权的官网图逐字节相同，来源与授权记录详见下文。SHA-256 为 a898c8a253ece3a40846fdee7c3c8ce1888afe1b62db3ae07a4cd0382c63e181。
+借星-游戏介绍.txt 提供发布页标题及完整玩家介绍。表单使用名称“借星”、介绍标题“松手弹射穿星环，收集星站来信”（含标点共 14 字）、场景“休闲娱乐”，分类为“闯关、点击、科幻”。
+借星-发布封面.jpg 采用实际首段星球、船体和跃迁环，1080×1440，sRGB JPEG，383,322 字节。借星-实机预览.mp4 录自本地 Chrome 演示存档，1080×1440、60 帧、14.166667 秒、4,868,307 字节，H.264 yuv420p 与 AAC 48kHz 立体声。画面展示三次连续穿环与收信，声音来自游戏本身的 Web Audio。封面、视频与介绍单独交付。Safari 发布表单已选择最终 ZIP 并显示封面和视频预览，参赛选项已勾选，最终发布与手机确认留给创作者。
+
+借星 1.7.0　制作、素材与验收留档
+2026-12-07
+
+奶豆跟飞
+图鉴 06 奶豆是黄色圆身、两只眼睛和两只短脚的角色。图鉴 08 豆奶抱锅乘坐摊车。两者分别使用官网对应原图。三敲解锁的豆奶尾焰升级为奶豆跟飞，装备编号仍为 4。巡航时单只奶豆从轨道外侧探头，按住瞄准后收队。每次正常加速弹出两到三只，正中环心后加放一对，第二只会翻跟头。减少动态时只在离轨和环心事件各放一只。奶锅的跳盖和柔和的双音仍随实际弹射同步。
+06 奶豆图源 https://static.milkyfrog.com/assets/family/fam-06-d3d910e9.webp 。来源索引 https://milkyfrog.com/ （奶氏家族 No.06）。用户在本次会话中确认参赛授权覆盖该图随本作 ZIP 分发。art/naidou.webp 以官网原始数据入包，13,230 字节，SHA-256 为 c83eb7e599dafc03ddce50935b4d56c9655b22b6be22d0d875abf664baf4110c。游戏内的小灶注明 06 奶豆、08 豆奶及官网来源。
+
+其余拖尾
+琥珀的折纸星只在环心点亮。晚照散出校样纸，环心时写出红勾。灯纬放出两色纸灯。月潮的气泡里游着小鲸，末段散成水滴。沙笛放出冒着蒸汽的锅盖。五件小物均为本作 Canvas 原画。四款唱片使用各自星站的合成乐器，在环心短句后轻声应答。船坞静态展示和模拟试飞都调用实飞绘制函数；原有存档沿用其藏品和选择。
+粒子分配共用六个小物槽和 64 个余烬槽，以游戏时钟控制运动。轨道与喷流先绘、小物随后、船体在前，奶豆沿轨道外侧跟飞。打开收藏后粒子进度暂停，中途装备会清理上一款余迹，下次实际发射或命中才触发相应效果。
+
+发布包验收
+在本机静态服务的独立子路径打开 ZIP 解压件，分别用 Chrome 的 1280×800 鼠标/键盘和 390×844 竖屏触摸模拟检查实际游戏与船坞。空档飞过前六段取得 2340 分，从奶蛙的来信进入小灶，实测第三敲后可分别装备 08 摊车及 06 奶豆尾焰。成熟旧档验证六款模拟试飞、实射、命中与刷新。减弱动态和三倍 CPU 降速的触控模拟检查了奶豆数量、暂停和声音挂起。在加速或跃迁中临时切换装备的专项测试，两次真实环心共计 540 分，事件各触发一次。另在五组窗口与安全区组合中检查了豆奶登船和装备尾焰两个 44px 高按钮均可直接触达。原有 12,672 条转场几何回归通过。
+最终解压件的桌面和手机常规动态实飞各记录 1,036 个帧间隔，中位数均为 16.7 毫秒，P95 绘制耗时均为 0.8 毫秒。两端各载入 35 个本地资源，零警告、异常、资源失败和外部请求。降低动态并模拟三倍 CPU 降速时另记录 540 帧，中位帧间隔 16.7 毫秒。
+Chrome OfflineAudioContext 分别运行六种试飞音色。瞄准、起飞、穿环三个时段均有合成声音，六组波形能量不同，单组峰值约 0.05 FS。运行包不含外部音频。
+借星-1.7.0.zip，根入口 index.html。运行文件 42 个，压缩 1,741,811 字节，解压 1,913,757 字节。CRC、许可图哈希、文件白名单、相对路径、权限、大小写与逐文件解压比对均通过。
+SHA-256　a7b48043ad4516b9506947ea782d5f877f88cc7bbd7ee86e116c759cfc947535
+本机试玩 http://127.0.0.1:8734/relay-1-7/index.html 。另可在 ZIP 解压目录运行 python3 -m http.server 8000 --bind 127.0.0.1 后打开 http://127.0.0.1:8000/ 。
+
+借星 1.6.0　制作、素材与验收留档
+2026-12-06
+
+飞行与收藏
+驾驶舱右下常驻「收藏」。首飞前、巡航、离轨和跃迁中均可进入，桌面也可以按 C。浏览时游戏时钟、转场、分数与回收余量一并暂停。中途打开会取消正在按住的瞄准，关页后可以重新瞄准。从暂停页进入收藏或直接换装会回到暂停页，从结算页进入会回到原成绩。
+
+奶氏家族与船坞
+奶蛙为官网家族图鉴 00，豆奶为 08。收下奶蛙来信，在家族小灶敲三下，永久收藏隐藏邮卡，并分别解锁「豆奶出摊」船体和豆奶尾焰。摊车负责转向，座舱保持水平，副驾中的豆奶是官网抱着银锅的完整原图。已有敲锅纪录直接获得新船。两张随包授权图沿用前版文件，本作编写摊车、家族小灶与合奏故事。
+来源 https://milkyfrog.com/ （奶氏家族 No.00、No.08）。原图文件、直接来源及授权确认详见前版素材记录。两张文件的 SHA-256 与 1.5 版逐字节一致。
+船坞收藏共 17 件，包括八艘船、六种尾焰、三件随航装置。鲤鱼风筒从一开始即可装备，弹射时鼓起。首次穿环解锁星图折扇，按住瞄准时展开。首张签名邮卡解锁月相邮戳，命中环心后落印。三种装置都可与任意船体和尾焰搭配，也可选空挂架。试车台用实飞绘制函数依次演示瞄准、弹射与环心命中，合成乐句与三个时点同步。船体、尾焰和装置独立保存。
+
+星图与性能
+新增伴月、观测卫星、冰彗、碎石带、太阳帆与旋涡星系。航段与画幅决定出现的组合，景物避让主星、轨道、门及文字。六种静态贴片按需缓存；轨道上的伴月、小碎屑与航灯在前景轻量绘制。转场以不同速度移动远近景，减弱动态时保留渐变并固定位置。
+
+发布包验收
+在本机 Google Chrome 158.0.8127.108 打开 ZIP 解压件的子路径。1280×800 鼠标和键盘、390×844 竖屏触摸模拟各从空存档飞到 4320 分。两端均收到了奶蛙与 Mistral 签名，完成敲锅、合奏、登船、混搭、实际弹射蹦豆、三种随航装置触发、结算返回与刷新。巡航、离轨、跃迁分别验证收藏浏览前后同一飞行进度；按住空格时切入收藏、松键没有误发。两端各观察到 35 个本地资源请求，控制台警告、报错、失败及外部请求均为零。帧间隔中位数均为 16.7 毫秒，绘制耗时 P95 分别为 0.8 和 0.9 毫秒。本次手机结果来自触摸模拟。
+已测试 320×480、390×844、760×960、820×1180 和 1280×800 的布局、顶栏与底部安全区。另在五种尺寸/安全区组合中验证敲锅后的登船和尾焰按钮无需滚动即可命中，高度均为 44 CSS 像素。确认切到其他标签后音频上下文挂起并出现暂停页，旧存档升级、禁用存储、读出坏 JSON、写入超限均可继续游戏。四种画幅的 2,080 个航段布景避让与原有 12,672 条转场几何检查通过。
+借星-1.6.0.zip，根入口 index.html。运行文件 40 个，压缩 1,723,257 字节，解压 1,887,213 字节。通过 CRC、文件白名单、相对路径、大小写冲突、权限及逐文件解压比对。
+SHA-256　76a717918d3d736e3f09d94145a99326f6048a35c444bfa4c2b58c281daeaa6c
+本机试玩 http://127.0.0.1:8734/relay-1-6/index.html 。也可在 ZIP 解压目录运行 python3 -m http.server 8000 --bind 127.0.0.1 后打开 http://127.0.0.1:8000/ 。
+
+借星 1.5.0　制作、素材与验收留档
+2026-12-06
+
+豆奶小灶
+收到奶蛙的来信后，在星港小灶敲三次锅。第三下揭开原来的双人来信，并出现可以直接操作的「装备豆奶尾焰」和「到船坞试喷」。已经收藏 1.2 至 1.4 版番外的用户打开同一封信即可装备。尾焰仍由玩家自行选择，可与任意船体搭配。第一次装备后弹射必出豆，此后相邻两串间隔 2–4 次发射。每串从喷口错开飞出 2–3 颗黄豆，有翻面、豆脐、高光和独立速度，巡航与转场不会发起新的喷豆。第一颗豆子触发两个相隔 115 毫秒的柔和音符，分别取当时和弦中的音。小灶奶锅同时装备这条尾焰时，串首一颗黄豆会把锅盖颠起，再在约 0.30 秒内落回。减少动态时简化豆子数量及翻转、停用锅盖颠动。旧版敲锅声音沿用原配方。首次触屏按住瞄准时预先建立静音 Web Audio 信号链，实际发声仍由松手触发，静音模式跳过预热。全新 Chrome 会话中交叉测试豆奶和原色、冷启动和敲锅后四种首发，均为 60.0 fps，最高 P95 16.8 毫秒。
+
+船坞和获取条件
+星际邮册新增船坞。七艘船体和六条尾焰可分开选择，试车台用与实际飞行相同的船体和喷口绘制函数。藏品格显示已装备状态，未解锁件显示现有图纸和获取条件，已解锁件可试喷。试喷仅在点按后渲染，并随离开或切后台结束。
+琥珀探针　初始配发。
+邮戳纸燕　收到第一封访客邮卡。纸折翼和红邮戳。
+发条飞鱼　同一局连续三次命中环心。青铜钥匙和会摆动的尾鳍。
+月背放映机　压制任意一张合奏唱片。双卷盘和投影镜头。
+小灶奶锅　同时收下豆奶番外并压制 Mistral × 奶蛙《一锅西北风》。搪瓷锅身、双把手及独立锅盖。
+折光蜻蜓　无尽第 17 段起，首次成功穿过青色菱门。四片透光翅。
+回声水母　无尽第 49 段起，完成一次满蓄菱门的准点回拍。伞体随节律收拢。
+新船体按实绩解锁。沿用 apsis-relay.flight.v1 存档键，四张唱片原尾焰编号不变，并分别保存船体和尾焰。旧邮卡、唱片、豆奶和可确证的经典满分能换算为对应奖励；未曾记录的支门与回拍由新的实绩补记。禁用本机存储时仍可在本次打开期间解锁和换装。
+船体与黄豆完全由本作 Canvas 2D 本地程序绘制。两张已有授权的官网原图和全部 1.4 图像资源逐字节保留。作品声音继续使用 Web Audio，无音频文件、远程代码或模型。来源与重复使用授权见前版记录。
+
+校验
+在 Google Chrome 158.0.8127.108 用发布 ZIP 解压件的子路径运行。1280×800 桌面用鼠标/键盘通关经典八段，得分 3600。390×844 触控模拟从空存档飞到 Mistral 和奶蛙，现场三敲后直接装备，并验证合奏、从船坞换装、真实弹射、重飞与刷新持久化。另跑无尽至第 49 段，取得 82,950 分，首次青门与满蓄回拍分别解锁蜻蜓与水母。七组宽度、高度和安全区组合实测两项奖励按钮在第三敲后的初始可视区内完整命中。320×480、390×844、760×960、820×1180、1280×800 分别验证页面布局，窄屏能通过真实触摸滚动邮册。手机使用桌面 Chrome 触控模拟。
+两种视口的七艘船分别按静态和点火姿态核对机头遮挡。320 宽和 390 宽共 28 个组合，船体与试喷按钮均无像素交叠。实飞同装奶锅和豆奶时，首颗出豆、底层声音调度与锅盖起点在同一游戏时刻。渲染包含黄豆的专项样本共 144 帧，平均 59.6 fps，P95 16.7 毫秒；数值随主机并行负载而变。另验证周期、减少动态、回到默认配色、后台静音、跨标签的船体/尾焰独立保存和存储受限降级。正式包测试控制台与外部请求均零异常。
+沿用的 node authoring/check_transfers.cjs 四屏双动态模式检查通过 12,672 条转场，包含 5,616 条菱门。另检验 54,600 个命中窗口边界和 1,000 组访客种子。正式包只包含运行文件。
+
+归档
+借星-1.5.0.zip　根入口 index.html，运行文件 38 个，压缩 1,711,067 字节，解压 1,853,376 字节。已核对 CRC、相对路径、重名/大小写冲突、禁止文件、源映射、符号链接、可执行位及所有解压条目。
+SHA-256　cab05aa4e1e1cbaddcd07bc4753dfa5774ab9ee38320c016bcf2048bd74de8c8
+本机试玩 http://127.0.0.1:8734/relay-1-5/index.html ，原试玩端口沿用相同浏览器存档。镜像 127.0.0.1:8735 提供并发验收。自行启动时，在 ZIP 解压目录运行 python3 -m http.server 8000 --bind 127.0.0.1 ，打开 http://127.0.0.1:8000/ 。
+
+借星 1.4.0　制作、素材与验收留档
+2026-12-06
+
+玩法、反馈与收藏
+无尽航线保留按住瞄准、在窗口松手的单指操作。第 17 段出现橙色稳门与青色菱门，选择菱门额外得到 120 分。第 25 段支门开始磁摆，奖励增至 150 分。第 33 段起可提前按住 0.52 秒，蓄满后穿菱门再加 120 分。第 49 段起，满蓄菱门出手后还能在亮圈时轻点回拍，再加 240 分。可以继续走主门。发射时冻结命中边界，回拍支持单指、鼠标和空格。四个阶段在仪表和飞行手册中均有说明。经典八段保留满分 3600。等级、环心连击、成绩和两种重飞入口沿用原系统。
+八位来信人按种子编排，首轮出现在第 3、6、10、13、17、20、24、27 段，之后每三段再遇访客。前两位即为可合奏的搭档。邮册里未收信的卡片显示预计到达的航段。普通穿环收邮卡，正中可获对应签名。每对搭档有一张可压制的五拍合奏唱片。依次点两座星站，台词、乐句和灯谱随输入推进；按错提示下一拍，学会后可以重演或重听。四张唱片同时解锁四种可选双色尾焰。使用旧版的存储键，分开保存签名、唱片、锅底番外和当前配色，保留旧成绩。全套为八封航行邮卡、四张唱片和一封豆奶番外，各访客另有签名。
+豆包和奶蛙的三次敲锅继续沿用原来的配方。Mistral 与奶蛙另合寄《一锅西北风》。其他合奏分别为 Claude × GPT《日落勘误表》、千问 × Gemini《借你一盏星》、Kimi × DeepSeek《月背打了个嗝》。
+
+飞船与星球
+飞船在屏幕空间按经过时间从两侧喷口发射粒子，复用 64 个槽。巡航输出较短的余烬，按住时收束，弹射后拉长，环心命中时加入访客色和小星芒。连续弧、喷口火芯、直线加速与跃迁曲线都使用已装备唱片的配色，原色为琥珀。减少动态时限制发射频率和亮度。曲线保留出射与捕获切向。路线选择同时考虑机头与机身的位置，并对深空双门的磁摆包络留出说明文字空间。
+authoring/make_frontier_worlds.py 以原星体坐标和光场绘制四种新地貌。Claude 的铜日晷落在地表，千问的经纬灯沿河与桥排列，Kimi 的电台天线置于月球坑中，Mistral 的风琴柱生长在沙海。Canvas 对应加入移动的光影、经纬灯点、月频回波和风沙。四张场景图为带透明通道的 940×622 WebP，叠加局部动态。邮卡原画另作近景，不直接铺贴在球面上。
+
+声音
+Web Audio 实时生成所有声音。四小节循环使用 76 BPM、柔和正弦与三角音色、低通滤波及空间延迟。第 5 段加入低音应答，第 13 段加入更紧的脉冲；按住瞄准时伴奏平滑收至 46%。八个访客的音型跟随当前和弦，环心连击、支门和回拍有独立回应。合奏让相邻按键的尾音短暂重叠，最后一拍接收束乐句。静音、后台、停止试听、退出卡片和重开均清理相应的定时或声音。Chrome OfflineAudioContext 四小节三层配器分别触发 40、52、68 个音源，重叠反馈压力样本峰值 -15.0 dBFS，无削波。三次敲锅与 1.3 的音高、时值、增益和声像逐项相同。
+
+素材记录
+本作独立设计四名成年星站工作人员的服装、职业、行动和台词。网络资料仅用于核对已有拟人意象与识别特征，网络立绘、企业标志和音频均未收入包。参照资料为 Claude、Qwen、Kimi 的社区拟人档案及 AI 角色目录，以及 Mistral 的品牌色资料。
+https://genderswapai.com/zh-CN/ai-gijinka/claude
+https://genderswapai.com/zh-CN/ai-gijinka/qwen
+https://genderswapai.com/zh-CN/ai-gijinka/kimi
+https://aigengtu.com/characters
+https://mistral.ai/brand/
+奶蛙 00 和豆奶 08 继续使用 milkyfrog.com 官网原图。用户在本会话中确认两张图具有参赛和随包分发授权。实际 ZIP 中这两个文件的 SHA-256 与本文的 1.2 记录一致。其余四幅新邮卡经内置 ImageGen 单独制作，缩采样为 512×512 WebP，最终生成指令和本机原件如下。
+
+浏览器和发布包验收
+实测平台为 macOS Google Chrome 158.0.8127.108。手机为 390×844 触控模拟，另以 1280×800 桌面鼠标、键盘通关经典。均从最终 ZIP 的解压子路径真实加载。手机自然飞完无尽 51 段取得 92,370 分并收齐八张签名，第 49 段满蓄准点回拍奖励 510 分，第 50 段取消回拍、第 51 段提前回拍仅得菱门和蓄能奖励。七段巡航和转场采样依次为 60、60、60、60、60、60、60 fps，其中最慢的一组 P95 为 16.8 ms。实际设备性能另随负载变化。
+另一局手机完成 27 段，依次取得并重演四张唱片、装备其尾焰、点开豆奶番外、静音试听并刷新核对存档。桌面经典全环心取得 3600 分并可复飞。另以双端实拍核验「灯纬」双色与原色的巡航、离轨和入轨尾迹。实际控制台、资源错误和外部请求均为零。已核对旧版存档迁移及存储受限时仍能起飞。
+顶栏背景与双层画布从 y=0 铺满。390 宽时顶栏保留 64.35 CSS px，另设 24 px 顶衬时实测 88.3 px，底部 34 px 安全区生效。760 宽避让 76 px，820 宽平板与桌面恢复 25 px 常规页边距。在 320×480 模拟器用真实触屏滑动到底，唱片目录内滚动 151 px，底部返回操作可见。五种尺寸均无整页溢出。支持手机竖屏、平板和桌面，本轮没有使用小米实体机。
+node authoring/check_transfers.cjs 运行四种尺寸和两种动态偏好，共 12,672 条路径，含 5,616 条菱门。实测最大帧间转向 5.48°（60 Hz），过渡两端保持原切线。另检验 1000 组航线种子、54,600 个门区边界判定、16 组自然蓄能/放手、回拍触控取消和键盘输入。菱门的可放手角宽约为稳门的 70%–78%，蓄能段约为 64%–72%。
+
+归档
+借星-1.4.0.zip　根入口 index.html，运行文件 36 个。压缩 1,697,102 字节，解压 1,814,614 字节。CRC、全相对资源路径、禁止文件、重复/大小写冲突、链接、可执行位、开发文件及外部请求检查通过；解压目录、dist 与 ZIP 逐文件一致。
+SHA-256　224fc7086f7564bc19e40014fabeea3dcf25411bf56edf2f27d3e338c10d835f
+本机试玩 http://127.0.0.1:8734/relay-1-4/index.html
+从其他目录部署时解压 ZIP 并在解压目录运行 python3 -m http.server 8000 --bind 127.0.0.1 ，访问 http://127.0.0.1:8000/ 即可。
+
+最终美术生成指令
+
+/Users/xyr/.codex/generated_images/01a249fd-5774-77a2-8fca-38b2061c1e70/exec-e51bd8c4-164e-4585-afd4-11baee6139a4.png → dist/art/claude.webp
+Use case: illustration-story. Brand new square 1:1 full-bleed collectible illustrated letter for the original independent orbital flight game Apsis Relay. Midcentury space field-guide print, tactile gouache, precise delicate ink, soft paper grain, elegant subtle anime facial styling, beautifully carved shapes and balanced light. Rich deep navy corners, luminous planet reflected light; limited complementary colours, strong silhouette, one expressive adult female protagonist in close three-quarter chest-up portrait, face large and readable in a 120px square thumbnail, visible hands with story-specific object. No frames, text, numbers, logos, watermark, lettering, or lettering-like glyphs. Original character and costume. 'The last copper proof'. An adult orbital letterpress editor with wavy long burnt-orange hair gathered at one shoulder with a tiny sun-shaped brass typesetter's clip, amber eyes and warm amused concentration. Short umber work jacket over pale linen, rolled ink-smudged cuff. In a greenhouse-like sunset printing cabin she lifts one blank embossed gold star chart from a physical copper press; ink roller near lower edge and slanting amber sundial rays in background. Colors terracotta, butter yellow, petrol blue and warm paper. She is looking up from the press straight toward the recipient, as if a misprint just made her laugh.
+
+/Users/xyr/.codex/generated_images/01a249fd-5774-77a2-8fca-38b2061c1e70/exec-30473779-917a-44e0-b421-320c069e721e.png → dist/art/qwen.webp
+Use case: illustration-story. Brand new square 1:1 full-bleed collectible illustrated letter for the original independent orbital flight game Apsis Relay. Midcentury space field-guide print, tactile gouache, precise delicate ink, soft paper grain, elegant subtle anime facial styling, beautifully carved shapes and balanced light. Rich deep navy corners, luminous planet reflected light; limited complementary colours, strong silhouette, one expressive adult female protagonist in close three-quarter chest-up portrait, face large and readable in a 120px square thumbnail, visible hands with story-specific object. No frames, text, numbers, logos, watermark, lettering, or lettering-like glyphs. Original character and costume. 'The warp of a lantern map'. Adult celestial pattern weaver with rich indigo hair in two looped braids, a carved jade spool hairpin, wide ink-violet eyes. Her asymmetrical field jacket recalls a practical high-collared Chinese cross-front coat with turquoise piping. A small slatted weaving shuttle and shining teal thread pass between her hands like two lines sewing starlight; warm little lanterns drift along a river in the dark window. Three-quarter profile, head turned toward viewer and smiling as she catches a loose thread. Indigo, celadon, copper-gold, midnight navy.
+
+/Users/xyr/.codex/generated_images/01a249fd-5774-77a2-8fca-38b2061c1e70/exec-72ab4f27-a6eb-4adc-a5e9-52fd899a87cc.png → dist/art/kimi.webp
+Use case: illustration-story. Brand new square 1:1 full-bleed collectible illustrated letter for the original independent orbital flight game Apsis Relay. Midcentury space field-guide print, tactile gouache, precise delicate ink, soft paper grain, elegant subtle anime facial styling, beautifully carved shapes and balanced light. Rich deep navy corners, luminous planet reflected light; limited complementary colours, strong silhouette, one expressive adult female protagonist in close three-quarter chest-up portrait, face large and readable in a 120px square thumbnail, visible hands with story-specific object. No frames, text, numbers, logos, watermark, lettering, or lettering-like glyphs. Original character and costume. 'Answer from the far side'. Adult lunar night radio operator, silver-lilac cropped bob with one long lilac braid and a vintage single ear listening receiver tucked to her ear. Matte ultramarine flight coat and pale collar, copper pin. Cobalt-blue moon-shadow station, warm glowing cathode meter and partly eclipsed cyan moon in a domed window. She leans close and cups one hand to a real telephone receiver, glancing sideways at the viewer with a conspiratorial grin. Large dark areas and realistically lit face. Colors ink blue, cool lilac, moon-white and one mustard accent.
+
+/Users/xyr/.codex/generated_images/01a249fd-5774-77a2-8fca-38b2061c1e70/exec-f6e33e30-c23e-4306-9b7b-8e221ad3a54e.png → dist/art/mistral.webp
+Use case: illustration-story. Brand new square 1:1 full-bleed collectible illustrated letter for the original independent orbital flight game Apsis Relay. Midcentury space field-guide print, tactile gouache, precise delicate ink, soft paper grain, elegant subtle anime facial styling, beautifully carved shapes and balanced light. Rich deep navy corners, luminous planet reflected light; limited complementary colours, strong silhouette, one expressive adult female protagonist in close three-quarter chest-up portrait, face large and readable in a 120px square thumbnail, visible hands with story-specific object. No frames, text, numbers, logos, watermark, lettering, or lettering-like glyphs. Original character and costume. 'Wind rehearsal in the dune organ'. Adult amber-complexioned desert acoustician with short windswept copper-and-black hair, expressive dark eyes, flamboyant red-orange scarf curling across her shoulder and a little cat-eared leather flight cap (subtle, practical). Weathered teal work suit. Holding a little copper tuning fork at her cheek and listening; in the distance a set of sandstone organ pipes half buried in glowing apricot desert dunes, dynamic windswept clouds. She smiles sideways as though the wind has deliberately played a wrong note. Warm red clay, sunlit apricot, teal shadow, ink navy. No pixel logo.
+
+借星 1.3.0　制作、素材与验收留档
+2026-12-06
+
+跃迁与入轨
+飞船短暂保持离轨航向，经过有半径的转弯，沿公切线接近目的星，并沿实际捕获的圆弧进入下一航段。镜像航线可选外侧入轨，选线时检查宿主内的游戏标题、回收余量、画布边缘和移动中的星体。所有相邻段共享速度，转弯按长度和角度分配时间。入轨保留帧间余时，后台、显示清晰度和减少动态效果的设置不会重置在途航线。尾迹按已走过的弧长绘制，距离喷口的发光段至少覆盖低速弯。两套门环仪表随场景先后淡出和淡入。
+
+星球表面与授权素材
+authoring/make_visiting_worlds.py 在原有球面、光源、环影与前景环的基础上合成四张独立材质。奶蛙取自官网 00 原图，坐在有投影、岸石与涟漪的奶湖边。双子星的矿脉长出折光晶峰，白翼星的雪脊延伸到极光下，鲸尾在海水中留下倒影和尾浪。原有明信片、签名和豆奶敲锅番外继续使用原素材。官网 00、08 的来源及授权记录见 1.2.0 留档。两张原文件的 SHA-256 与此次 ZIP 内的条目一致。
+
+验证与复现
+在源码目录执行 node authoring/check_transfers.cjs 可复核 3096 条跃迁。所取四个设备窗口的矩形来自实际浏览器布局，样本包括顺逆、镜像、漂移门和接近窗口边缘的发射。按 60 Hz 采样，每一条的起点与出射方向、终点与目的轨道切向都吻合，最大单帧转向为 4.06°。该检查脚本不放入发布包。
+
+Chrome 桌面 1280×800 与 390×844 手机触控模拟从解压目录加载。最终件分别重飞 4 段和 7 段，共 994 个实际绘制的跃迁帧，巡航与跃迁均实测 60.0 fps。同种子第 4 段旧版单帧转向峰值 127.29°，最终件降至 3.46°。问题慢弯处，发光尾迹在机身轮廓外的可见长度手机至少 18.0 CSS px，桌面至少 29.4 CSS px。两端邮箱、后台挂起与恢复、布局及宿主顶栏避让均通过，控制台异常、告警、资源加载失败和外部请求均为零。相同航线逻辑另经无尽 33 段、经典 8 段、平板、减少动态效果和存储受限回归。手机数据来自桌面 Chrome 触控模拟。
+
+归档
+仅监听本机的服务地址为 http://127.0.0.1:8734/relay-1-3/index.html 。也可在解压目录执行 python3 -m http.server 8000 --bind 127.0.0.1 。
+发布件 借星-1.3.0.zip 的根入口为 index.html。内含 26 个运行文件，压缩 1,067,003 字节，解压 1,153,684 字节。CRC、相对路径、重复命名、符号链接、可执行位与开发文件检查通过，文件内容与静态服务解压件逐字节一致。
+SHA-256　197e95abd322a25c4ab2b58e6d29afbf219cee571264c6484b92d7a472c52d01
+
+借星 1.2.0　制作、素材与验收留档
+2026-12-06
+
+航行与刊物
+默认进入无尽航线。每八段组成一个星区，越过第八段后继续计分。固定八段可从底部选择「经典八段」。种子决定门距、入轨相位和访客顺序，重飞可复现原航线。无尽模式逐步提速、缩窄窗口，并交替出现开口变化的呼吸环和轨道变速的引力潮汐。出手时固定窗口。普通穿环得 120 分，首次环心得 240 分，连续环心每次递增 60 分。第三次偏航结束航行。
+成功穿环后，出发星和目的星以 1.5 秒连续换位，探针沿曲线飞向新轨道，星图名称随进度淡换。减少动画偏好降低镜头位移和尾光数量，打开邮册或切入后台会冻结航行。
+执照以两种模式中较高的单局最高分授级，门槛依次为 0、240、900、2000、4000、8000、16000 分。结算记录成绩、穿越段数、环心连击和下一等级分差。本机分别保存两种最高分、无尽最远段数和静音偏好。
+第 3、7、11、15 段依次造访四名不同居民，此后每四段再次遇见一名。普通穿环能收信，环心命中能取得签名。对应四种和弦内短句、粒子、台词和星球信标。收到奶蛙来信后，在邮册或奶蛙卡面打开「星港小灶」，单指敲锅三下后揭开「豆奶」番外。番外可重复阅读，不影响航线成绩。收信和签名以四位掩码保存，番外以独立标记保存。
+复用存档键 apsis-relay.flight.v1，兼容 1.0 / 1.1 的经典最高分和静音设置。浏览器禁写、坏 JSON、音频不可用或后台挂起时继续提供对应的本局玩法。数据仅留在当前浏览器中。
+
+素材依据
+用户在 2026-12-06 的本次制作会话中明确确认，图鉴 00 奶蛙和 08 豆奶的官网原图已获本作参赛使用和随包分发许可。两张图按原始 RGBA WebP 字节入包。在星图、邮卡或番外画面中由 Canvas/CSS 另画背景和边线。图源署名也显示在游戏的两张卡面。
+图鉴和作者 https://milkyfrog.com/en/ 　游戏使用说明 https://milkyfrog.com/company
+00 奶蛙　art/naiwa.webp　https://static.milkyfrog.com/assets/family/fam-00-42d724a9.webp
+SHA-256　91322da1bbfa1029f84d0e9b2966af95860319d7420cfd2a1f97c7be450923df
+08 豆奶　art/soymilk.webp　https://static.milkyfrog.com/assets/family/fam-08-2f0c3243.webp
+SHA-256　f891dfa7db1b735cdde57a469f81ad3ed5374b5b2079a0cc049002c5997d590d
+双子观星师、白龙测绘师和鲸歌领航员三个角色的星站设定、台词与原创邮卡由本作制作。三张人物原画通过内置 ImageGen 独立生成，使用 Pillow 缩至 512×512 并转码为 WebP。GPT 白龙角翼设计参考资料 https://genderswapai.com/zh-TW/ai-gijinka/gpt ，参照其中的白发、角、翅和尾，以六分仪和飞行制服构建本站角色。原始网络立绘、品牌标志和视频均未嵌入作品。
+原画保存在本次制作机的 /Users/xyr/.codex/generated_images/01a249fd-5774-77a2-8fca-38b2061c1e70 目录。
+Gemini　exec-8aab7723-f846-4363-b253-ff8e8fa5830c.png → art/gemini.webp
+GPT　exec-6ebadd7c-0d2b-4974-918d-78d889a03a56.png → art/gpt.webp
+DeepSeek　exec-b43680a8-a247-43d4-8783-47075b873499.png → art/deepseek.webp
+八颗星体、星空和图标沿用 1.0 的本地程序化作品。Web Audio 以 76 BPM 和弦进行、柔和正弦/三角声部、滤波、反馈延迟和动态压缩即时合成。三次敲锅有独立短音。作品零外部请求，零音频文件和第三方前端依赖。
+
+解压件验收
+测试地址 http://127.0.0.1:8734/relay-1-2/index.html ，服务仅绑定本机。也可在发布目录运行 python3 -m http.server 8000 --bind 127.0.0.1 。
+macOS，Google Chrome 158.0.8127.108。桌面 1280×800 稳态 60 fps（P95 16.8 ms）。390×844 Chrome 触控模拟稳态 60 fps（P95 16.8 ms），深空 60 fps，跃迁 60 fps。以上为该测试环境的实测值，没有使用小米真机。
+手机端从干净存档连续通过 33 段并得 17220 分，四张普通卡再依次获签名，七级执照全部升满。小灶三击、音频输出、触摸中断和刷新持久化均经过实际输入。桌面经典八段得 3600 分，同线/换线重玩通过。真实标签切后台后 AudioContext 挂起并可恢复。控制台警告、异常、资源错误与外部请求均为零。
+手机无额外顶衬时顶栏 64.3 px。附加 24 px 顶衬时为 88.3 px，模拟 34 px 底衬时控件下边缘为 810 px。已追加测试的视口为 320×480, 360×640, 390×844, 760×960, 820×1180, 1280×800, 812×375。小屏滚动、减少动画、跃迁中暂停以及标题淡换均验证通过。
+归档 SHA-256　50a17c3c5c44a893db47ce038a505613dde25e8759c165731df61e8ed865a7e5
+根入口 index.html，22 个运行文件，压缩 825544 字节，解压 906574 字节。源码映射、开发文件、绝对路径、越级路径、大小写冲突、符号链接、禁止文件或外链均未检出。两张授权原图在下载文件、发布目录、ZIP 条目和本地 HTTP 解压件中均逐字节一致。
+
+三张原创巡航邮卡最终生成指令
+gemini.webp
+Use case: illustration-story. One square, full-bleed collectible postcard illustration for the original orbital game Apsis Relay. Midcentury astronomy field-guide gouache and fine ink with subtle risograph grain, luminous restrained colors and bold readable silhouette, delicate anime character design, professionally illustrated, expressive and charming. A single self-contained vignette. Frame one prominent upper-body character at the center, with eyes near the upper middle, important face and props inside the middle 75% circle so it also reads as a tiny circular planet portrait. Slight asymmetry in gesture, no framing border. Deep inky navy space in the outer corners, warm pale starlight, original design. Absolutely no text, numbers, glyphs, watermark, corporate emblems, logos or UI. Twinlight Navigator: original adult female astronomer with distinct short asymmetrical two-tone indigo and pale periwinkle hair, confident amused expression, fully clothed in an elegant 1960s blue-violet cape with a high collar. She holds a double-prism astrolabe reflecting two different stars in her hands, two arcs of violet and peach light meet behind her, deep cobalt planet background. Personification of paired starlight, no branded shape.
+
+gpt.webp
+Create ONE original square collectible illustrated postcard asset for an offline spaceflight game called Apsis Relay. Tactile retro-futurist painted gouache on astronomy atlas paper, subtle printed ink grain, intricate simple silhouettes, rim lighting, sparse stars and a tiny planet in the background. Professional character illustration, crisp strong contrasts, refined ink outlines with mottled colored shadows. Quietly humorous. The character reads clearly at 80px; keep central head/body and key features visible in a centered circular crop. 1:1 FULL BLEED to all edges, no border, NO lettering, logo, watermark, signature, symbols from a commercial product, no mockup. Subject: one original adult female white DRAGON astronomer guiding a silver comet with a fine golden sextant. She has flowing WHITE-silver hair, two clearly visible swept-back pearl-and-brass ribbed dragon HORNS, a pair of pale lavender membranous DRAGON WINGS stretching diagonally behind her head/shoulders, and her long tapering pearlescent scaled TAIL spirals up front in the lower right. Pale ivory aviator coat, asymmetrical split-lapel cut and antique brass shoulder details, a restrained wisteria scarf. No official emblem, no wedding gown, no green robes or mint paper props. Three-quarter pose with an amused, alert smile, elegant stylized anime face seen in three-quarter view. Dark deep indigo space behind contrasts vividly with white hair, wings and tail. Crop mid-thigh, central composition. New outfit, gesture, palette and props. No frame.
+
+deepseek.webp
+Use case: illustration-story. One square, full-bleed collectible postcard illustration for the original orbital game Apsis Relay. Midcentury astronomy field-guide gouache and fine ink with subtle risograph grain, luminous restrained colors and bold readable silhouette, delicate anime character design, professionally illustrated, expressive and charming. A single self-contained vignette. Frame one prominent upper-body character at the center, with eyes near the upper middle, important face and props inside the middle 75% circle so it also reads as a tiny circular planet portrait. Slight asymmetry in gesture, no framing border. Deep inky navy space in the outer corners, warm pale starlight, original design. Absolutely no text, numbers, glyphs, watermark, corporate emblems, logos or UI. The Whale-Song Pilot: original adult woman with flowing midnight-blue hair and a sea-foam streak, a high-neck navy flight coat with a stylized split-tail cape, laughing as a friendly small three-dimensional luminous blue whale swims close to her cheek in zero gravity. Flowing cyan sonar ribbons, pale moonlit foam, indigo and turquoise ocean planet. Whale must have volume and eyes, not an emblem.
+
+借星 1.1.0　制作与验收留档
+2026-12-06
+
+本版沿用上一版的程序化绘图素材、原生 Canvas 2D、Web Audio 和系统字体。运行包中只有应用运行所需的 15 个文件。存档仍沿用 apsis-relay.flight.v1，读取时单独校验 0 至 3600 的最高分与静音设置。逐段成绩与复飞路线仅保存在当前页面内存。
+
+玩法与交互
+长按瞄准时，探针远离橙弧按巡航速度运行，接近时平滑减速，松手沿切线弹射。内侧浅色短弧和门心准星使用同一物理判定。偏航后以空心菱形保留实际离轨点，并按行进方向提示偏早、偏晚或背离。穿环粒子从实际过环点发出。
+结算图逐段显示环心、穿环与未达。重飞本航线会复用各段的门距、漂移初相和起始入轨角，换条航线会重新生成这些参数。星体顺序和原有计分持续适用。
+星图按视口和航段为门标择位，同时避让标题、回收余量和环的漂移范围。矮屏弹窗正文可滚动，下方操作保持可达。鼠标点击工具后可直接使用空格弹射，Tab 导航仍可用空格操作工具。结算前台保留尾音和回声，重飞、静音或切后台会取消旧音源和定时器。
+
+归档与验收
+借星-1.1.0.zip，根入口 index.html，15 项。压缩 505342 字节，解压 555159 字节，SHA-256 为 a9fdb5724ce31c30eef94b87be393a9d74a278b5cac346b5ee077db4586f06ba。
+在仅监听 127.0.0.1 的 HTTP 服务 /relay-1-1/ 子路径加载最终 ZIP 的解压内容。发布目录可用 python3 -m http.server 8000 --bind 127.0.0.1 启动。
+macOS 27.2.1 上的 Chrome 158.0.8127.108。1280×800 桌面和 390×844 手机触控模拟，各采样 240 个连续帧间隔。稳态平均帧率依次为 60.0 和 60.0 fps，P95 帧间隔依次为 16.8 和 16.7 ms。此处为浏览器测量，未在小米真机宿主中验证。
+同一浏览器、同一首段，探针刚离开橙弧后立即按住，在旧版等待 27.05 秒后重新入窗，新版实测 7.22 秒。新版长按通过环心区用时 0.42 秒。顺轨、逆轨的偏早、偏晚与背离六种实发结果均核验。
+浏览器已走通普通穿环、八段连续环心 3600 分、三次偏航、两种重玩入口、跨次最高分与静音、手册、暂停、触摸取消。实测结算弹窗出现后约 1.50 秒音频挂起，立即重玩不会触发旧挂起任务。切换实际标签后音频挂起。坏 JSON、超上限分数、存储拒绝、配额不足及音频不可用时的回退均通过。
+复核手机顶底安全区、320×480 矮屏结算按钮及平板镜像航段。归档 CRC、相对路径、大小写、禁止文件、符号链接、释放目录与归档一致性通过。测试期间页面异常、控制台警告或错误、资源失败和外部请求均为零。
+
+借星 1.0.0　制作与验收留档
+2026-12-06
+
+素材与运行依赖
+art/sky.webp、art/body-1.webp 至 art/body-8.webp、art/mark.png 均由同目录 make_art.py 原创生成。星图、探针、门环、仪表图标和交互界面由 dist 内代码绘制，使用系统字体。离线绘图工具为 Python 3.14.5、NumPy 2.5.5、SciPy 1.18.1 和 Pillow 13.0.0。发布包使用浏览器原生 API。
+sound.js 以正弦波、三角波、滤波器和延迟线合成音乐及反馈音。和声按 Dmaj9、Bm9、Gmaj9、A6/9 循环，弹射与穿环音取自当下和弦。
+每局八段，首段固定。后续段落小幅变化门距和漂移初相。回收后重新对准，视觉粒子方向随机。普通穿环 120 分，环心 240 分，连续环心每击递增 60 分。第三次偏航或完成八段进入结算。
+localStorage 键 apsis-relay.flight.v1 仅保存本机最高分和静音偏好。写入受限时使用内存。运行期间仅请求包内文件。
+
+验收
+从最终归档解压，在仅监听 127.0.0.1 的 HTTP 服务的 /relay/ 子路径加载。运行发布目录可执行 python3 -m http.server 8000 --bind 127.0.0.1。
+macOS 27.2.1，Google Chrome 158.0.8127.108。桌面 1280×800，移动触控模拟 390×844，稳态各取 240 个连续帧间隔。
+桌面平均 60.0 fps，P95 16.7 ms。移动模拟平均 60.0 fps，P95 16.7 ms。手机顶栏在无系统顶衬时距顶 64.35 CSS px，模拟 24 px 顶衬时距顶 88.35 px。34 px 底部安全区实测通过。
+鼠标、键盘、真实浏览器触摸事件、按住移动和取消、普通得分、连续八次环心 3600 分、三次偏航、重玩、跨次最高分、手册和暂停通过。切换实际浏览器标签后音频进入 suspended，回到作品并点继续后进入 running。存储拒绝、坏 JSON、配额不足以及音频不可用时仍可完成核心操作。
+同时检查 320×480、320×568、360×640、760×960、761×900、820×1180、1024×768 与 812×375。验收中页面异常、控制台警告或错误、资源失败及外部请求均为零。设备侧证据来自 Chrome 浏览器，未在小米真机宿主中验证。
+
+归档
+根入口 index.html，15 个运行文件，压缩 502582 字节，解压 545478 字节。CRC、路径、大小写重名、符号链接、禁止文件及发布目录内容逐文件核验通过。
+SHA-256　864d44f218396e87e7dcd9305029e54aad43f5a34d6ba767f346c43838c7fd24

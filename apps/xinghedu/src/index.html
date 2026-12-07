@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>星河渡</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas id="stage" aria-label="夏夜八境诗谜长卷互动光影画卷"></canvas>
+
+  <!-- Opening misty watermark title (fades cleanly at ~2.4s or on first touch before riddle banner appears) -->
+  <div id="poetic-title" class="poetic-title" aria-hidden="true">
+    <div class="title-row">
+      <span class="title-main">星 河 渡</span>
+      <span class="title-seal" aria-hidden="true">星津</span>
+    </div>
+    <div class="title-divider" aria-hidden="true"><span class="title-diamond"></span></div>
+    <span class="title-sub">溯流八境 · 夏夜寻灯</span>
+  </div>
+
+  <!-- Classical half-literary riddle & solved echo cloud-scroll plaque (safely below --host-top-safe) -->
+  <div id="riddle-banner" class="riddle-banner" aria-live="polite">
+    <span id="riddle-eyebrow" class="riddle-eyebrow"></span>
+    <span id="riddle-text" class="riddle-text"></span>
+  </div>
+
+  <!-- Collectible Unlock Toast Plaque (clickable to open 「夏夜拾光册」) -->
+  <button id="collect-toast" type="button" class="collect-toast" aria-live="polite" hidden>
+    <span id="collect-toast-icon" class="collect-toast-icon" aria-hidden="true"></span>
+    <span class="collect-toast-body">
+      <span id="collect-toast-title" class="collect-toast-title"></span>
+      <span id="collect-toast-sub" class="collect-toast-sub"></span>
+    </span>
+    <span id="collect-toast-seal" class="collect-toast-seal" aria-hidden="true">拾光</span>
+  </button>
+
+  <!-- Minimalist bottom-docked floating HUD (single-line on 390px mobile, avoids top host buttons) -->
+  <nav id="bottom-hud" class="bottom-hud" aria-label="画卷控制栏">
+    <button id="btn-audio" type="button" class="hud-icon-btn" aria-label="静音夏夜音景" title="音景开关">
+      <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H3v6h3l5 4V5z" />
+        <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+        <path d="M18.5 5.8a9 9 0 0 1 0 12.4" />
+      </svg>
+      <svg class="icon-sound-off" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H3v6h3l5 4V5z" />
+        <path d="M22 9l-6 6" />
+        <path d="M16 9l6 6" />
+      </svg>
+    </button>
+
+    <button id="btn-prev-scene" type="button" class="hud-nav-btn" aria-label="上一境" title="上一境">‹</button>
+
+    <div id="phase-dots" class="phase-dots" role="group" aria-label="八境漫游"></div>
+
+    <button id="btn-next-scene" type="button" class="hud-nav-btn" aria-label="下一境" title="下一境">›</button>
+
+    <button id="btn-collection" type="button" class="hud-collection-btn" aria-label="打开夏夜拾光册" title="夏夜拾光册">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3l2.2 6.2L20.5 11.5l-6.3 2.3L12 20l-2.2-6.2L3.5 11.5l6.3-2.3z" />
+      </svg>
+      <span id="collection-badge" class="hud-badge">0/10</span>
+    </button>
+
+    <button id="btn-postcard" type="button" class="hud-icon-btn" aria-label="凝结此刻夏夜画签" title="凝结画签">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="3" width="16" height="18" rx="2.5" />
+        <circle cx="12" cy="10.5" r="2.6" />
+        <path d="M7.5 17.2c1.4-1.6 3-2.2 4.5-2.2s3.1.6 4.5 2.2" />
+      </svg>
+    </button>
+
+    <button id="btn-settings" type="button" class="hud-icon-btn hud-subtle" aria-label="八境诗谜手记与存储设置" title="手记与设置">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="1.3" fill="currentColor" />
+        <circle cx="6.2" cy="12" r="1.3" fill="currentColor" />
+        <circle cx="17.8" cy="12" r="1.3" fill="currentColor" />
+      </svg>
+    </button>
+  </nav>
+
+  <!-- 3:4 Memorial Art Postcard Modal (respects --host-top-safe) -->
+  <div id="postcard-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="postcard-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="postcard-modal-title" class="modal-title">夏夜光影签</h2>
+        <button id="btn-close-card" type="button" class="modal-close-btn" aria-label="关闭画签预览">×</button>
+      </div>
+
+      <div class="postcard-frame-wrap">
+        <img id="postcard-preview-img" class="postcard-preview-img" alt="当前夏夜境景光影签预览" />
+      </div>
+
+      <div class="postcard-input-row">
+        <input
+          id="postcard-note-input"
+          type="text"
+          maxlength="24"
+          autocomplete="off"
+          placeholder="可留白，或写半句夏夜小字（限24字）"
+          aria-label="画签寄语"
+        />
+      </div>
+
+      <p id="postcard-status" class="modal-hint">可点击下方保存，或直接长按画签保存图片</p>
+
+      <div class="modal-actions">
+        <button id="btn-save-card" type="button" class="primary-btn">保存光影签</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8-Scene Summer Festival Guide & Local Storage Reset Modal -->
+  <div id="info-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="info-modal-title" hidden>
+    <div class="modal-card modal-card-compact">
+      <div class="modal-header">
+        <h2 id="info-modal-title" class="modal-title">夏夜八境手记</h2>
+        <button id="btn-close-info" type="button" class="modal-close-btn" aria-label="关闭说明">×</button>
+      </div>
+
+      <ul class="guide-list">
+        <li><span>稻野</span> 按住并拨转纸风车，吹散夜雾启程下山溪</li>
+        <li><span>浅溪</span> 轻点水波推送纸舟绕石而出</li>
+        <li><span>萤渡</span> 划拢苇丛七星流萤，破除河雾</li>
+        <li><span>风铃</span> 依水中涟漪回响，轻拂檐下三声铃</li>
+        <li><span>灯津</span> 于顺水百灯间寻点逆流玫瑰心灯</li>
+        <li><span>星滩</span> 掬起水底落星，送归夜空星位唤流星</li>
+        <li><span>古桥</span> 轻点水面引灯穿石拱，点亮桥头灯</li>
+        <li><span>花火</span> 长按蓄光绽放金冠花火，解锁全天星弦自由绘星</li>
+      </ul>
+
+      <p id="egg-counter" class="egg-counter">夏夜拾光：✦ 0 / 10</p>
+      <p class="privacy-note">八境游历进度、拾光印与画签文字仅保存在本机浏览器中；快划水面可打水漂，按住慢移可引流萤绕指。</p>
+      <p id="info-status" class="modal-hint"></p>
+
+      <div class="modal-actions">
+        <button id="btn-replay-finale" type="button" class="secondary-btn" hidden>重温终章盛典</button>
+        <button id="btn-reset-memory" type="button" class="secondary-btn">清空本地记录 · 重归稻野</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 「夏夜拾光册」10-Item Collectible Gallery Modal (Konjō Washi × Summer Festival Goshuin-chō) -->
+  <div id="collection-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="collection-modal-title" hidden>
+    <div class="modal-card collection-card">
+      <!-- Handcrafted Wagara SVG Backdrop (Zero external URLs, zero xmlns) -->
+      <svg class="collection-bg-art" viewBox="0 0 460 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="washi-moon-glow" cx="78%" cy="12%" r="48%">
+            <stop offset="0%" stop-color="#ffe6ad" stop-opacity="0.16" />
+            <stop offset="55%" stop-color="#96b8ff" stop-opacity="0.06" />
+            <stop offset="100%" stop-color="#090e24" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="seigaiha-fade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+            <stop offset="38%" stop-color="#ffffff" stop-opacity="0" />
+            <stop offset="72%" stop-color="#ffffff" stop-opacity="0.58" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="1" />
+          </linearGradient>
+          <mask id="seigaiha-mask">
+            <rect x="0" y="0" width="460" height="640" fill="url(#seigaiha-fade)" />
+          </mask>
+          <pattern id="wagara-seigaiha" width="36" height="18" patternUnits="userSpaceOnUse">
+            <circle cx="18" cy="18" r="16.5" fill="none" stroke="rgba(196,220,255,0.12)" stroke-width="0.9" />
+            <circle cx="18" cy="18" r="11.5" fill="none" stroke="rgba(255,224,162,0.08)" stroke-width="0.8" />
+            <circle cx="18" cy="18" r="6.5" fill="none" stroke="rgba(196,220,255,0.10)" stroke-width="0.7" />
+            <circle cx="0" cy="9" r="16.5" fill="none" stroke="rgba(196,220,255,0.12)" stroke-width="0.9" />
+            <circle cx="0" cy="9" r="11.5" fill="none" stroke="rgba(255,224,162,0.08)" stroke-width="0.8" />
+            <circle cx="0" cy="9" r="6.5" fill="none" stroke="rgba(196,220,255,0.10)" stroke-width="0.7" />
+            <circle cx="36" cy="9" r="16.5" fill="none" stroke="rgba(196,220,255,0.12)" stroke-width="0.9" />
+            <circle cx="36" cy="9" r="11.5" fill="none" stroke="rgba(255,224,162,0.08)" stroke-width="0.8" />
+            <circle cx="36" cy="9" r="6.5" fill="none" stroke="rgba(196,220,255,0.10)" stroke-width="0.7" />
+          </pattern>
+        </defs>
+
+        <rect x="0" y="0" width="460" height="640" fill="url(#washi-moon-glow)" />
+
+        <!-- Subtle Washi Fiber Strokes -->
+        <g stroke="rgba(232,240,255,0.05)" stroke-width="0.7" fill="none" stroke-linecap="round">
+          <path d="M24 72 Q 110 64 198 78" />
+          <path d="M280 124 Q 360 112 436 130" />
+          <path d="M48 265 Q 145 256 226 274" />
+          <path d="M240 412 Q 338 400 422 418" />
+          <path d="M36 530 Q 130 518 214 536" />
+        </g>
+
+        <!-- Upper Amanogawa (Milky Way) & Crescent Moon & Kasumi Mist -->
+        <path d="M-20 118 Q 140 52 260 96 T 480 62" fill="none" stroke="rgba(206,228,255,0.11)" stroke-width="1.2" stroke-dasharray="3 6" />
+        <path d="M-10 130 Q 152 66 272 108 T 478 76" fill="none" stroke="rgba(255,226,164,0.09)" stroke-width="0.9" />
+        <path d="M386 44 a18 18 0 1 0 18 28 a14 14 0 1 1 -18 -28z" fill="rgba(255,232,178,0.16)" />
+        <g fill="rgba(182,208,248,0.06)">
+          <rect x="26" y="72" width="112" height="7" rx="3.5" />
+          <rect x="54" y="83" width="76" height="5" rx="2.5" />
+          <rect x="308" y="138" width="118" height="7" rx="3.5" />
+        </g>
+
+        <!-- Scattered Gold-Leaf Flecks (Kinpaku) -->
+        <g fill="rgba(255,224,154,0.22)">
+          <polygon points="62,48 65,51 62,54 59,51" />
+          <polygon points="184,36 186.5,38.5 184,41 181.5,38.5" />
+          <polygon points="334,92 337,95 334,98 331,95" />
+          <polygon points="418,166 420.5,168.5 418,171 415.5,168.5" />
+          <polygon points="42,218 44.5,220.5 42,223 39.5,220.5" />
+          <polygon points="274,198 276,200 274,202 272,200" />
+          <polygon points="402,340 405,343 402,346 399,343" />
+          <polygon points="58,468 61,471 58,474 55,471" />
+          <polygon points="366,574 369,577 366,580 363,577" />
+        </g>
+
+        <!-- Lower Classic Seigaiha (青海波) Wave Pattern -->
+        <rect x="0" y="0" width="460" height="640" fill="url(#wagara-seigaiha)" mask="url(#seigaiha-mask)" />
+      </svg>
+
+      <!-- Inner Double Gold Border & 4 Corner Ornaments -->
+      <div class="collection-inner-frame" aria-hidden="true">
+        <span class="c-corner tl"></span>
+        <span class="c-corner tr"></span>
+        <span class="c-corner bl"></span>
+        <span class="c-corner br"></span>
+      </div>
+
+      <div class="modal-header collection-header">
+        <div class="collection-header-left">
+          <h2 id="collection-modal-title" class="collection-title">夏夜拾光册</h2>
+          <span id="collection-seal" class="collection-seal">寻光</span>
+        </div>
+        <button id="btn-close-collection" type="button" class="modal-close-btn" aria-label="关闭夏夜拾光册">×</button>
+      </div>
+
+      <!-- Japanese Mizuhiki (水引菱结) Divider -->
+      <div class="collection-mizuhiki" aria-hidden="true">
+        <span class="mizuhiki-line"></span>
+        <svg class="mizuhiki-knot" viewBox="0 0 44 14" fill="none">
+          <path d="M2 7h12l8-5 8 5h12" stroke="rgba(255,224,162,0.55)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M14 7l8 5 8-5" stroke="rgba(255,224,162,0.42)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+          <polygon points="22,4.2 24.8,7 22,9.8 19.2,7" fill="rgba(228,104,88,0.82)" stroke="rgba(255,226,168,0.68)" stroke-width="0.7" />
+        </svg>
+        <span class="mizuhiki-line is-right"></span>
+      </div>
+
+      <!-- 「天の川 · 十星连珠」Constellation Progress Rail -->
+      <div class="collection-progress-box">
+        <div class="collection-progress-top">
+          <span id="collection-count-label" class="collection-count-label">已拾光 ✦ 0 / 10</span>
+          <span id="collection-tier-poem" class="collection-tier-poem">初入星津，微光待寻</span>
+        </div>
+        <svg id="collection-star-rail" class="collection-star-rail" viewBox="0 0 360 36" aria-hidden="true"></svg>
+      </div>
+
+      <div id="collection-grid" class="collection-grid"></div>
+    </div>
+  </div>
+
+  <!-- Ceremonial Grand Finale Curtain Card -->
+  <div id="finale-overlay" class="finale-overlay" role="dialog" aria-modal="true" aria-labelledby="finale-title" hidden>
+    <div class="finale-card">
+      <div class="finale-header-row">
+        <h2 id="finale-title" class="finale-title">星 河 渡</h2>
+        <span class="finale-seal" aria-hidden="true">卷终</span>
+      </div>
+      <div class="title-divider" aria-hidden="true"><span class="title-diamond"></span></div>
+      <p class="finale-poem">年年夏祭夜，星河渡旧桥；&#10;童心犹在侧，灯火照今朝。</p>
+      <p id="finale-summary" class="finale-summary">已渡八境 · 拾光 ✦ 0 / 10</p>
+      <div class="finale-actions">
+        <button id="btn-finale-postcard" type="button" class="primary-btn">凝结终章画签</button>
+        <button id="btn-finale-linger" type="button" class="secondary-btn">留步星夜 · 自由绘星</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Graceful Canvas fallback if hardware/context fails -->
+  <div id="fallback-msg" class="fallback-msg" hidden>
+    <p>当前环境暂无法开启画布光影渲染，请尝试刷新页面或更换现代浏览器体验。</p>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
