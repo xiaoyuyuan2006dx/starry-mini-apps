@@ -30,10 +30,10 @@
     </td>
     <td align="center">
       <a href="./apps/orbit-dream/index.html">
-        <img src="./showcase/orbit-dream-cover.png" width="240" alt="星轨织梦 v1.4.0 封面" />
+        <img src="./showcase/orbit-dream-cover.png" width="240" alt="星轨织梦 v1.5.0 封面" />
       </a>
       <br />
-      <strong>《星轨织梦》<code>v1.4.0</code></strong>
+      <strong>《星轨织梦》<code>v1.5.0</code></strong>
       <br />
       <sub>Claude Sonnet · 约 2h</sub>
     </td>
@@ -50,7 +50,7 @@
 | :--- | :---: | :---: | :---: | :--- | :---: | :--- |
 | **《星河渡》** | `v7.3.2` | `Gemini` | `约 12h` | 八境夏日祭与星河重逢诗谜长卷（稻野→浅溪→萤渡→风铃→灯津→星滩→古桥→花火），含 32 小节王道夏祭合成配乐、10 枚「夏夜拾光册」御朱印收集、水面涟漪/打水漂/流萤交互与 3:4 画签导出。 | [在线试玩](./apps/xinghedu/dist/index.html) | [`xinghedu-v7.3.2.zip`](./releases/xinghedu-v7.3.2.zip)<br/>`134,583 B` |
 | **《借星》** | `v1.8.0` | `GPT` | `约 6h` | 按住瞄准、松手沿切线弹射穿星环的科幻星航游戏；包含经典八段与无尽深空菱门挑战、星站来信与签名收藏、五拍合奏唱片、多船体/尾焰/随航装置船坞改装及完整 Web Audio 合成音景。 | [在线试玩](./apps/jiexing/dist/index.html) | [`jiexing-v1.8.0.zip`](./releases/jiexing-v1.8.0.zip)<br/>`1,743,482 B` |
-| **《星轨织梦》** | `v1.4.0` | `Claude Sonnet` | `约 2h` | 一指操作的轻量化轨道捕星游戏；轻触沿切线飞出捕获星辰、连线织出星座光轨，含脉冲星/巡游星/星尘星盾、织梦狂热模式、6 款皮肤、12 种星辰图鉴与 A 小调五声音阶自适应混响配乐。 | [在线试玩](./apps/orbit-dream/index.html) | [`orbit-dream-v1.4.0.zip`](./releases/orbit-dream-v1.4.0.zip)<br/>`13,165 B` |
+| **《星轨织梦》** | `v1.5.0` | `Claude Sonnet` | `约 2h` | 一指操作的轻量化轨道捕星游戏；轻触沿切线飞出捕获星辰、连线织出星座光轨，含脉冲星/巡游星/星尘星盾、织梦狂热模式、6 款皮肤、12 种星辰图鉴与 A 小调五声音阶自适应混响配乐。 | [在线试玩](./apps/orbit-dream/index.html) | [`orbit-dream-v1.5.0.zip`](./releases/orbit-dream-v1.5.0.zip)<br/>`13,861 B` |
 
 ---
 
@@ -66,9 +66,9 @@
 - **离线运行包**：[`./releases/jiexing-v1.8.0.zip`](./releases/jiexing-v1.8.0.zip)（`1,743,482` 字节）
 - **交互与视听亮点**：按住瞄准、松手沿轨道切线弹射穿星环的科幻星航游戏；融合经典八段与无尽深空菱门挑战、星站来信与签名收藏、五拍合奏唱片、多船体 / 尾焰 / 随航装置船坞改装以及全套 Web Audio 合成音景。
 
-### 3. 《星轨织梦》 `v1.4.0` — `Claude Sonnet` · `约 2h`
+### 3. 《星轨织梦》 `v1.5.0` — `Claude Sonnet` · `约 2h`
 - **在线试玩**：[`./apps/orbit-dream/index.html`](./apps/orbit-dream/index.html)
-- **离线运行包**：[`./releases/orbit-dream-v1.4.0.zip`](./releases/orbit-dream-v1.4.0.zip)（`13,165` 字节）
+- **离线运行包**：[`./releases/orbit-dream-v1.5.0.zip`](./releases/orbit-dream-v1.5.0.zip)（`13,861` 字节）
 - **交互与视听亮点**：一指操作的轻量化轨道捕星游戏；轻触沿切线飞出捕获星辰并连线织出星座光轨，包含脉冲星 / 巡游星 / 星尘星盾、织梦狂热模式、6 款皮肤、12 种星辰图鉴以及 A 小调五声音阶自适应混响配乐。
 
 ---
@@ -107,11 +107,11 @@ starry-mini-apps/
 ├── showcase/                         # 3:4 作品封面图
 │   ├── xinghedu-cover.png            # 《星河渡》封面 (1,901,327 B)
 │   ├── jiexing-cover.jpg             # 《借星》封面 (383,322 B)
-│   └── orbit-dream-cover.png         # 《星轨织梦》封面 (1,224,444 B)
+│   └── orbit-dream-cover.png         # 《星轨织梦》封面 (748,924 B)
 ├── releases/                         # 独立离线运行包（与提审原包字节级一致）
 │   ├── xinghedu-v7.3.2.zip           # 134,583 B
 │   ├── jiexing-v1.8.0.zip            # 1,743,482 B
-│   └── orbit-dream-v1.4.0.zip        # 13,165 B
+│   └── orbit-dream-v1.5.0.zip        # 13,861 B
 └── apps/                             # 可直接在浏览器访问的源码与构建产物
     ├── xinghedu/                     # 《星河渡》v7.3.2 (Gemini · 约 12h)
     │   ├── dist/                     # 线上试玩目录 (index.html, style.css, app.js)
@@ -122,7 +122,7 @@ starry-mini-apps/
     │   ├── dist/                     # 线上试玩目录 (index.html, style.css, *.js, art/)
     │   ├── authoring/                # 关卡与美术生成脚本
     │   └── 借星-游戏介绍.txt
-    └── orbit-dream/                  # 《星轨织梦》v1.4.0 (Claude Sonnet · 约 2h)
+    └── orbit-dream/                  # 《星轨织梦》v1.5.0 (Claude Sonnet · 约 2h)
         ├── index.html                # 线上试玩入口
         ├── style.css
         ├── app.js
